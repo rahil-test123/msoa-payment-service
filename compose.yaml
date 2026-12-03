@@ -1,0 +1,161 @@
+name: msoa-payments-lab6
+
+x-environment: &environment
+  INTERNAL_KEY: ${INTERNAL_KEY:?Run npm run setup first}
+  HOST: 0.0.0.0
+  INFRA_HOST: 0.0.0.0
+  DATA_DIR: /app/data
+  LAB4: "1"
+  REGISTRY_URL: http://registry:8079
+  GATEWAY_INTERNAL_URL: http://gateway:8080
+  RABBITMQ_URL: amqp://lab4:lab4-local@rabbitmq:5672
+  KAFKA_BROKERS: kafka:9092
+
+x-application: &application
+  restart: unless-stopped
+  init: true
+  networks: [backend]
+  security_opt: [no-new-privileges:true]
+  depends_on:
+    registry: {condition: service_healthy}
+    rabbitmq: {condition: service_healthy}
+    kafka: {condition: service_healthy}
+
+services:
+  registry:
+    image: ${REGISTRY_IMAGE:-msoa-registry:lab6-local}
+    restart: unless-stopped
+    init: true
+    networks: [backend]
+    environment:
+      INTERNAL_KEY: ${INTERNAL_KEY:?Run npm run setup first}
+      INFRA_HOST: 0.0.0.0
+      REGISTRY_PORT: "8079"
+      PORT: "8079"
+  gateway:
+    image: ${GATEWAY_IMAGE:-msoa-gateway:lab6-local}
+    restart: unless-stopped
+    init: true
+    networks: [backend]
+    environment:
+      <<: *environment
+      GATEWAY_PORT: "8080"
+      PORT: "8080"
+      ANALYTICS_REPORT_DEVICE: desktop
+    ports: ["127.0.0.1:${GATEWAY_HOST_PORT:-8080}:8080"]
+    depends_on:
+      registry: {condition: service_healthy}
+  auth:
+    <<: *application
+    image: ${AUTH_IMAGE:-msoa-auth:lab6-local}
+    environment:
+      <<: *environment
+      PORT: "8081"
+      ADVERTISE_HOST: auth
+    volumes: [auth-data:/app/data]
+  catalog:
+    <<: *application
+    image: ${CATALOG_IMAGE:-msoa-catalog:lab6-local}
+    environment:
+      <<: *environment
+      PORT: "8082"
+      ADVERTISE_HOST: catalog
+    volumes: [catalog-data:/app/data]
+  inventory:
+    <<: *application
+    image: ${INVENTORY_IMAGE:-msoa-inventory:lab6-local}
+    environment:
+      <<: *environment
+      PORT: "8083"
+      ADVERTISE_HOST: inventory
+      INVENTORY_GRPC_ADDRESS: 0.0.0.0:50051
+    volumes: [inventory-data:/app/data]
+  orders:
+    <<: *application
+    image: ${ORDERS_IMAGE:-msoa-orders:lab6-local}
+    environment:
+      <<: *environment
+      PORT: "8084"
+      ADVERTISE_HOST: orders
+      INVENTORY_GRPC_ADDRESS: inventory:50051
+    volumes: [orders-data:/app/data]
+  payments:
+    <<: *application
+    image: ${PAYMENTS_IMAGE:-rahil0212/msoa-payments:1.0.0}
+    environment:
+      <<: *environment
+      PORT: "8085"
+      ADVERTISE_HOST: payments
+    volumes: [payments-data:/app/data]
+  shipping:
+    <<: *application
+    image: ${SHIPPING_IMAGE:-msoa-shipping:lab6-local}
+    environment:
+      <<: *environment
+      PORT: "8086"
+      ADVERTISE_HOST: shipping
+    volumes: [shipping-data:/app/data]
+  analytics:
+    <<: *application
+    image: ${ANALYTICS_IMAGE:-msoa-analytics:lab6-local}
+    environment:
+      <<: *environment
+      PORT: "8087"
+      ADVERTISE_HOST: analytics
+    volumes: [analytics-data:/app/data]
+  rabbitmq:
+    image: rabbitmq:4.1-management
+    hostname: rabbitmq
+    restart: unless-stopped
+    networks: [backend]
+    environment:
+      RABBITMQ_DEFAULT_USER: lab4
+      RABBITMQ_DEFAULT_PASS: lab4-local
+      RABBITMQ_NODENAME: rabbit@rabbitmq
+    volumes: [rabbitmq-data:/var/lib/rabbitmq]
+    healthcheck:
+      test: [CMD, rabbitmq-diagnostics, -q, ping]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+  kafka:
+    image: apache/kafka:4.0.0
+    restart: unless-stopped
+    networks: [backend]
+    environment:
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+    volumes: [kafka-data:/var/lib/kafka/data]
+    healthcheck:
+      test: [CMD-SHELL, "KAFKA_HEAP_OPTS='-Xms16m -Xmx64m' /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server kafka:9092 > /dev/null 2>&1"]
+      interval: 20s
+      timeout: 30s
+      retries: 12
+      start_period: 30s
+
+networks:
+  backend:
+
+volumes:
+  auth-data:
+  catalog-data:
+  inventory-data:
+  orders-data:
+  payments-data:
+  shipping-data:
+  analytics-data:
+  rabbitmq-data:
+  kafka-data:

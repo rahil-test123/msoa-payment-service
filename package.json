@@ -1,0 +1,21 @@
+{
+  "name": "msoa-payments-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env backend/services/payments/index.mjs",
+    "setup": "node scripts/setup.mjs",
+    "test": "node --test tests/payments.test.mjs",
+    "test:container": "node scripts/test-container.mjs",
+    "test:compose": "node tests/compose.mjs",
+    "test:labs": "node scripts/test-labs.mjs"
+  },
+  "dependencies": {
+    "amqplib": "2.4.2",
+    "kafkajs": "2.2.4"
+  }
+}

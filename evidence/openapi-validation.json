@@ -1,0 +1,14 @@
+{
+  "observedAt": "2026-12-03T18:49:52.371Z",
+  "validator": "@apidevtools/swagger-parser@12.0.0",
+  "status": "PASS",
+  "title": "LAB3 Payments",
+  "version": "1.0.0",
+  "paths": [
+    "/health",
+    "/api/payments",
+    "/api/payments/order/{orderId}",
+    "/internal/payments/{orderId}/capture",
+    "/internal/payments/{orderId}/refund"
+  ]
+}

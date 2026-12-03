@@ -1,0 +1,52 @@
+name: Payments labs 2-6
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  payments:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run test:labs
+      - run: docker build -t rahil0212/msoa-payments:1.0.0 .
+      - run: npm run test:container
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: payments-evidence
+          path: evidence/*.json
+  integration:
+    runs-on: ubuntu-latest
+    env:
+      GATEWAY_HOST_PORT: "18080"
+      COMPOSE_PROJECT_NAME: msoa-payments-lab6-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/setup.mjs
+      - run: docker compose -f compose.yaml config --quiet
+      - run: docker compose -f compose.yaml -f compose.build.yaml build
+      - run: docker compose -f compose.yaml up -d --wait --wait-timeout 240
+      - run: npm run test:compose
+      - name: Collect diagnostics
+        if: failure()
+        run: docker compose -f compose.yaml logs --no-color --tail 80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compose-evidence
+          path: evidence/lab6-compose-tests.json
+      - name: Remove CI test resources
+        if: always()
+        run: docker compose -f compose.yaml down -v

@@ -1,0 +1,43 @@
+{
+  "observedAt": "2026-12-03T18:50:16.978Z",
+  "mode": "node",
+  "dependencies": "HTTP fixtures for Auth/Orders/Registry; brokers intentionally offline. Real stack: npm run test:compose.",
+  "results": [
+    {
+      "test": "Independent health endpoint",
+      "status": "PASS"
+    },
+    {
+      "test": "Public authentication and private capture protection",
+      "status": "PASS"
+    },
+    {
+      "test": "Invalid payment, cross-user access and missing payment rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "CARD capture uses the authoritative Orders amount",
+      "status": "PASS"
+    },
+    {
+      "test": "Repeated payment is idempotent and payment listing is isolated",
+      "status": "PASS"
+    },
+    {
+      "test": "Capture and both pending messages are persisted with brokers offline",
+      "status": "PASS"
+    },
+    {
+      "test": "Restart preserves payment and pending outbox",
+      "status": "PASS"
+    },
+    {
+      "test": "CASH capture remains functional",
+      "status": "PASS"
+    },
+    {
+      "test": "Refund is idempotent and a refunded payment cannot be captured again",
+      "status": "PASS"
+    }
+  ]
+}

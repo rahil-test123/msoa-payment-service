@@ -1,0 +1,158 @@
+{
+  "observedAt": "2026-12-03T18:49:56.799Z",
+  "runner": "newman@6.2.1",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 8,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 8,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 8,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 8,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 8,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 14,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 8,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 0,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "results": [
+    {
+      "request": "Préparer la session - Auth",
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "assertion": "HTTP 200",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "Préparer la commande - Orders",
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "assertion": "HTTP 200",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "Payer par CARD",
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "assertion": "HTTP 200",
+          "status": "PASS"
+        },
+        {
+          "assertion": "Paiement réussi",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "Répéter sans double paiement",
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "assertion": "HTTP 200",
+          "status": "PASS"
+        },
+        {
+          "assertion": "Même paiement",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "Lister mes paiements",
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "assertion": "HTTP 200",
+          "status": "PASS"
+        },
+        {
+          "assertion": "Paiement présent",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "Lire le paiement de la commande",
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "assertion": "HTTP 200",
+          "status": "PASS"
+        },
+        {
+          "assertion": "Identifiant conservé",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "Annuler et rembourser - Orders",
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "assertion": "HTTP 200",
+          "status": "PASS"
+        },
+        {
+          "assertion": "Commande annulée",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "Vérifier le remboursement",
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "assertion": "HTTP 200",
+          "status": "PASS"
+        },
+        {
+          "assertion": "Remboursement conservé",
+          "status": "PASS"
+        }
+      ]
+    }
+  ]
+}

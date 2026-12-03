@@ -1,0 +1,20 @@
+# Optional local integration build. Production deployment uses compose.yaml alone.
+services:
+  payments:
+    build: {context: ., dockerfile: Dockerfile}
+  auth:
+    build: {context: integration/team, target: auth}
+  catalog:
+    build: {context: integration/team, target: catalog}
+  inventory:
+    build: {context: integration/team, target: inventory}
+  orders:
+    build: {context: integration/team, target: orders}
+  shipping:
+    build: {context: integration/team, target: shipping}
+  analytics:
+    build: {context: integration/team, target: analytics}
+  gateway:
+    build: {context: integration/team, target: gateway}
+  registry:
+    build: {context: integration/team, target: registry}

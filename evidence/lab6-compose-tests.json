@@ -1,0 +1,47 @@
+{
+  "observedAt": "2026-12-03T18:47:58.814Z",
+  "gateway": "http://127.0.0.1:18080",
+  "mode": "real Docker Compose stack",
+  "results": [
+    {
+      "test": "Catalog is reached through Gateway and Service Discovery",
+      "status": "PASS"
+    },
+    {
+      "test": "Orders uses Inventory gRPC and rejects insufficient stock",
+      "status": "PASS"
+    },
+    {
+      "test": "Payment succeeds and remains idempotent with Shipping stopped",
+      "status": "PASS"
+    },
+    {
+      "test": "RabbitMQ retains the shipment request while Shipping is unavailable",
+      "status": "PASS"
+    },
+    {
+      "test": "Named volume preserves payment after container recreation",
+      "status": "PASS"
+    },
+    {
+      "test": "Shipping resumes and processes the queued request",
+      "status": "PASS"
+    },
+    {
+      "test": "Kafka delivers order, payment and shipment events to Analytics",
+      "status": "PASS"
+    },
+    {
+      "test": "Gateway keeps the desktop Analytics policy and records mobile denials",
+      "status": "PASS"
+    },
+    {
+      "test": "Gateway protects internal service forwarding",
+      "status": "PASS"
+    },
+    {
+      "test": "A fresh Analytics consumer group replays all three historical events",
+      "status": "PASS"
+    }
+  ]
+}
