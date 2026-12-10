@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-nginx
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels:
+      app: payments-nginx
+  template:
+    metadata:
+      annotations:
+        lab7/config: "CONFIG_SHA256"
+      labels:
+        app: payments-nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.28-alpine
+          ports:
+            - containerPort: 8085
+          readinessProbe:
+            httpGet: {path: /nginx-ready, port: 8085}
+            periodSeconds: 2
+          volumeMounts:
+            - name: config
+              mountPath: /etc/nginx/nginx.conf
+              subPath: nginx.conf
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: payments-nginx
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payments-nginx
+spec:
+  type: ClusterIP
+  selector:
+    app: payments-nginx
+  ports:
+    - port: 8085
+      targetPort: 8085

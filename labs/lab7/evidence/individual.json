@@ -1,0 +1,52 @@
+{
+  "utc": "2026-12-10T22:35:48.280740+00:00",
+  "namespace": "lab7-payments-solo",
+  "podsBefore": {
+    "payments-747b4d5b5d-rl8zn": "10.244.0.34",
+    "payments-747b4d5b5d-sdsh6": "10.244.0.32",
+    "payments-747b4d5b5d-thzcx": "10.244.0.33"
+  },
+  "rest": {
+    "health": {
+      "service": "payments",
+      "status": "UP"
+    },
+    "unauthenticatedList": 401,
+    "unauthorizedCapture": 403,
+    "capture": "SUCCESS",
+    "samePaymentOnRetry": true,
+    "afterRefund": "REFUNDED",
+    "recapture": 409
+  },
+  "before": {
+    "hits": {
+      "10.244.0.33": 30,
+      "10.244.0.32": 20,
+      "10.244.0.34": 10
+    },
+    "retries": []
+  },
+  "stale": {
+    "hits": {
+      "10.244.0.33": 36,
+      "10.244.0.32": 24
+    },
+    "retries": [
+      "10.244.0.34:8085, 10.244.0.33:8085"
+    ]
+  },
+  "podsAfter": {
+    "payments-747b4d5b5d-49w8l": "10.244.0.37",
+    "payments-747b4d5b5d-sdsh6": "10.244.0.32",
+    "payments-747b4d5b5d-thzcx": "10.244.0.33"
+  },
+  "after": {
+    "hits": {
+      "10.244.0.33": 30,
+      "10.244.0.32": 20,
+      "10.244.0.37": 10
+    },
+    "retries": []
+  },
+  "status": "PASS"
+}
