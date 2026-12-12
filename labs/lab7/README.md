@@ -2,7 +2,7 @@
 
 Rahil Msouhli · Master Big Data & Data Science
 
-**Version préparée pour la remise du 12 décembre 2026.** Les [résultats du test individuel du 10 décembre](evidence/individual.json) montrent que les trois pods ont reçu 10, 20 et 30 requêtes après le remplacement d’un pod et la synchronisation de NGINX.
+**Tests relancés le 12 décembre 2026.** Le [test individuel](evidence/individual.json) vérifie la capture, sa répétition et le remboursement. Le [test via la Gateway](evidence/integration.json) confirme aussi la réception de l’événement `payment.captured` et le retour du stock à sa valeur initiale.
 
 Ce dossier déploie uniquement Payments et son proxy NGINX. Il réutilise l’image Docker Hub `rahil0212/msoa-payments:1.0.0` du LAB6. Les tests ciblent le contexte `docker-desktop` et le namespace dédié `lab7-payments-solo`.
 
@@ -47,7 +47,7 @@ Les poids 1, 2 et 3 simulent le rapport des capacités CPU de B, D et E (8, 16 e
 | [Essai individuel](evidence/individual.json) | Santé, accès 401 et 403, capture répétée, remboursement, refus de recapture, répartition et remplacement du pod. |
 | [Extrait Payments de l’essai intégré](evidence/integration.json) | Appels via la Gateway et le Service, événement payment.captured, remboursement et trois séries de 60 requêtes. |
 
-Lors de l’essai intégré, l’ancienne adresse 10.244.0.26 a été remplacée par 10.244.0.65. Les deux survivants ont reçu 24 et 36 réponses tant que NGINX conservait l’ancienne configuration. La synchronisation a rétabli la répartition 10 / 20 / 30. Les IP dépendent de l’exécution.
+Dans les fichiers de preuve, `podsBefore` et `podsAfter` identifient le pod remplacé et sa nouvelle IP. Les séries `before`, `stale` et `after` comptent chacune 60 requêtes. Après synchronisation de NGINX, les trois pods reçoivent respectivement 10, 20 et 30 requêtes.
 
 ## IV • Proposition pour la version 2.0
 
