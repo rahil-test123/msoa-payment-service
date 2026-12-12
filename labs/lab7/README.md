@@ -2,6 +2,8 @@
 
 Rahil Msouhli · Master Big Data & Data Science
 
+**Version préparée pour la remise du 12 décembre 2026.** Les [résultats du test individuel du 10 décembre](evidence/individual.json) montrent que les trois pods ont reçu 10, 20 et 30 requêtes après le remplacement d’un pod et la synchronisation de NGINX.
+
 Ce dossier déploie uniquement Payments et son proxy NGINX. Il réutilise l’image Docker Hub `rahil0212/msoa-payments:1.0.0` du LAB6. Les tests ciblent le contexte `docker-desktop` et le namespace dédié `lab7-payments-solo`.
 
 ## Démonstration locale
