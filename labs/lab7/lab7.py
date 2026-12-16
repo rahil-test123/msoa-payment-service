@@ -44,10 +44,11 @@ def sync():
           "data": {"nginx.conf": config}}
     print(kube("apply", "-f", "-", data=json.dumps(cm)))
     # Le montage subPath requiert un nouveau pod quand les IP changent.
-    manifest = (ROOT / "nginx.yaml").read_text(encoding="utf-8")
+    manifest = (ROOT / "nginx-deployment.yaml").read_text(encoding="utf-8")
     digest = hashlib.sha256(config.encode()).hexdigest()
     manifest = manifest.replace("CONFIG_SHA256", digest)
     print(kube("apply", "-f", "-", data=manifest))
+    print(kube("apply", "-f", "nginx-service.yaml"))
     print(kube("rollout", "status", "deployment/payments-nginx", "--timeout=240s"))
     kube("exec", "deployment/payments-nginx", "--", "nginx", "-t")
     return pods

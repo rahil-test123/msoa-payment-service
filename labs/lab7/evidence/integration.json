@@ -1,11 +1,46 @@
 {
   "source": "Test Payments via la Gateway et le Service Kubernetes",
-  "utc": "2026-12-12T21:09:44.007116+00:00",
-  "completedUtc": "2026-12-12T21:10:11.661742+00:00",
+  "utc": "2026-12-16T22:05:13.179960+00:00",
+  "nginxTestUtc": "2026-12-16T22:03:12.761201+00:00",
   "namespace": "lab7-payments",
   "health": {
     "service": "payments",
     "status": "UP"
+  },
+  "podsBefore": {
+    "payments-7d488d9587-kx6vx": "10.244.0.13",
+    "payments-7d488d9587-l5sxg": "10.244.0.31",
+    "payments-7d488d9587-rd6jh": "10.244.0.18"
+  },
+  "podsAfter": {
+    "payments-7d488d9587-l5sxg": "10.244.0.31",
+    "payments-7d488d9587-rd6jh": "10.244.0.18",
+    "payments-7d488d9587-trxn6": "10.244.0.43"
+  },
+  "before": {
+    "hits": {
+      "10.244.0.13": 10,
+      "10.244.0.18": 30,
+      "10.244.0.31": 20
+    },
+    "retries": []
+  },
+  "stale": {
+    "hits": {
+      "10.244.0.18": 36,
+      "10.244.0.31": 24
+    },
+    "retries": [
+      "10.244.0.13:8085, 10.244.0.18:8085"
+    ]
+  },
+  "after": {
+    "hits": {
+      "10.244.0.43": 30,
+      "10.244.0.18": 20,
+      "10.244.0.31": 10
+    },
+    "retries": []
   },
   "checks": [
     {
@@ -37,7 +72,7 @@
     {
       "port": 28085,
       "method": "GET",
-      "path": "/api/payments/order/16d122cc-cfdb-4c9c-8208-77a0638ba6f5",
+      "path": "/api/payments/order/8e88c212-86f6-476f-977c-43af7664d7d0",
       "http": 200,
       "state": "SUCCESS"
     },
@@ -50,7 +85,7 @@
     {
       "port": 18080,
       "method": "GET",
-      "path": "/api/payments/order/16d122cc-cfdb-4c9c-8208-77a0638ba6f5",
+      "path": "/api/payments/order/8e88c212-86f6-476f-977c-43af7664d7d0",
       "http": 200,
       "state": "REFUNDED"
     }
@@ -60,44 +95,9 @@
     "payment.captured"
   ],
   "stockRestored": true,
-  "podsBefore": {
-    "payments-7d488d9587-8lxqf": "10.244.0.41",
-    "payments-7d488d9587-kx6vx": "10.244.0.10",
-    "payments-7d488d9587-rd6jh": "10.244.0.3"
-  },
-  "podsAfter": {
-    "payments-7d488d9587-kx6vx": "10.244.0.10",
-    "payments-7d488d9587-l5sxg": "10.244.0.47",
-    "payments-7d488d9587-rd6jh": "10.244.0.3"
-  },
-  "before": {
-    "hits": {
-      "10.244.0.41": 10,
-      "10.244.0.3": 30,
-      "10.244.0.10": 20
-    },
-    "retries": []
-  },
-  "stale": {
-    "hits": {
-      "10.244.0.3": 36,
-      "10.244.0.10": 24
-    },
-    "retries": [
-      "10.244.0.41:8085, 10.244.0.3:8085"
-    ]
-  },
-  "after": {
-    "hits": {
-      "10.244.0.3": 30,
-      "10.244.0.47": 20,
-      "10.244.0.10": 10
-    },
-    "retries": []
-  },
   "status": "PASS",
   "priorAttempts": [
-    "Timeout waiting for Kafka events in Analytics. Restarted Analytics, synchronized NGINX and refunded the first test order.",
-    "Transient HTTP 503 from inventory discovery before creating an order. Retried the full scenario."
+    "HTTP 503 from Catalog during cluster startup, before checkout.",
+    "Port-forward connection reset while waiting for Analytics. The test order was cancelled and refunded. Analytics was restarted and NGINX synchronized before the successful run."
   ]
 }

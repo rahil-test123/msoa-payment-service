@@ -34,15 +34,3 @@ spec:
         - name: config
           configMap:
             name: payments-nginx
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: payments-nginx
-spec:
-  type: ClusterIP
-  selector:
-    app: payments-nginx
-  ports:
-    - port: 8085
-      targetPort: 8085

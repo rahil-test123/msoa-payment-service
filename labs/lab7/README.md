@@ -2,7 +2,7 @@
 
 Rahil Msouhli · Master Big Data & Data Science
 
-**Tests relancés le 12 décembre 2026.** Le [test individuel](evidence/individual.json) vérifie la capture, sa répétition et le remboursement. Le [test via la Gateway](evidence/integration.json) confirme aussi la réception de l’événement `payment.captured` et le retour du stock à sa valeur initiale.
+**Tests du 16 décembre 2026.** Le [test individuel](evidence/individual.json) vérifie les deux manifests NGINX avec trois répliques de Payments, une capture répétée, un remboursement et le remplacement d’un pod. Le [test intégré](evidence/integration.json) suit le paiement via la Gateway de la plateforme de groupe.
 
 Ce dossier déploie uniquement Payments et son proxy NGINX. Il réutilise l’image Docker Hub `rahil0212/msoa-payments:1.0.0` du LAB6. Les tests ciblent le contexte `docker-desktop` et le namespace dédié `lab7-payments-solo`.
 
@@ -38,7 +38,19 @@ Le test individuel désactive les brokers avec `LAB4=0` et exerce les routes int
 
 ## III • Équilibrage et reprise
 
-[lab7.py](lab7.py) relève les IP des trois pods prêts par ordre de nom, remplit le modèle [nginx.conf](nginx.conf) et crée le ConfigMap. Le condensat de la configuration dans [nginx.yaml](nginx.yaml) déclenche le renouvellement du proxy lorsque les IP changent. Exécuter `python lab7.py sync` après un remplacement manuel ou un redémarrage du cluster.
+Après le déploiement de Payments, [lab7.py](lab7.py) configure NGINX en trois étapes.
+
+1. Le script relève les IP des trois pods prêts par ordre de nom, remplit le modèle [nginx.conf](nginx.conf) et crée le ConfigMap `payments-nginx`.
+2. [nginx-deployment.yaml](nginx-deployment.yaml) lance le proxy et monte la configuration. Une annotation contient son empreinte SHA-256 pour renouveler le pod NGINX quand les IP changent.
+3. [nginx-service.yaml](nginx-service.yaml) expose le proxy dans le cluster à l’adresse `payments-nginx:8085`. Le sélecteur `app=payments-nginx` dirige les requêtes vers le proxy.
+
+Exécuter `python lab7.py sync` après un remplacement manuel ou un redémarrage du cluster. Cette commande actualise le ConfigMap, applique les deux manifests NGINX et valide la configuration avec `nginx -t`.
+
+Pour contrôler le routage depuis le cluster, exécuter cette commande dans PowerShell. Le Service NGINX doit répondre avec le statut HTTP 200, le nom `payments`, l’état `UP` et l’adresse de la réplique dans `X-Upstream`.
+
+```powershell
+kubectl --context docker-desktop -n lab7-payments-solo exec deployment/payments -- node -e "fetch('http://payments-nginx:8085/health').then(async r => console.log(r.status, await r.json(), r.headers.get('X-Upstream')))"
+```
 
 Les poids 1, 2 et 3 simulent le rapport des capacités CPU de B, D et E (8, 16 et 24 cœurs). [verify.py](verify.py) compte les réponses par adresse grâce à l’en-tête `X-Upstream`. L’option `--failure` supprime un seul pod Payments du namespace de test. Le ReplicaSet le remplace. Une série intermédiaire mesure le trafic avec les anciennes IP, puis le script resynchronise le proxy et vérifie les trois destinations.
 
