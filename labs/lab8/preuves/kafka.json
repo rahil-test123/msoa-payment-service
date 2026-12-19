@@ -1,0 +1,447 @@
+[
+  {
+    "eventId": "d7260560-7daf-4894-b9ca-be36ea60372a",
+    "type": "shipment.cancelled",
+    "orderId": "78d08f3f-3dc4-487f-a60e-a2a74ba934a1",
+    "occurredAt": "2026-12-19T21:07:31.761Z",
+    "source": "shipping",
+    "status": "CANCELLED"
+  },
+  {
+    "eventId": "ae8ca93b-2cb8-4770-ab72-bf94cb539431",
+    "type": "payment.refunded",
+    "orderId": "78d08f3f-3dc4-487f-a60e-a2a74ba934a1",
+    "occurredAt": "2026-12-19T21:07:31.803Z",
+    "source": "payments",
+    "status": "REFUNDED",
+    "amount": 8499
+  },
+  {
+    "eventId": "f0155506-4d3c-46a4-865c-f702f5c94fae",
+    "type": "order.cancelled",
+    "orderId": "78d08f3f-3dc4-487f-a60e-a2a74ba934a1",
+    "occurredAt": "2026-12-19T21:07:31.833Z",
+    "source": "orders",
+    "status": "CANCELLED"
+  },
+  {
+    "eventId": "a517f08e-b1aa-41b5-bb85-55c28707f1b8",
+    "type": "payment.captured",
+    "orderId": "78d08f3f-3dc4-487f-a60e-a2a74ba934a1",
+    "occurredAt": "2026-12-19T21:06:17.348Z",
+    "source": "payments",
+    "status": "SUCCESS",
+    "amount": 8499
+  },
+  {
+    "eventId": "e0d1da1d-d3bd-4564-ab03-7372408e5fc9",
+    "type": "shipment.prepared",
+    "orderId": "78d08f3f-3dc4-487f-a60e-a2a74ba934a1",
+    "occurredAt": "2026-12-19T21:06:17.524Z",
+    "source": "shipping",
+    "status": "PREPARING"
+  },
+  {
+    "eventId": "e99cf6f7-7a09-4330-96bd-aa3322884818",
+    "type": "order.created",
+    "orderId": "78d08f3f-3dc4-487f-a60e-a2a74ba934a1",
+    "occurredAt": "2026-12-19T21:06:12.228Z",
+    "source": "orders",
+    "status": "PENDING_PAYMENT"
+  },
+  {
+    "eventId": "0c6b68df-1bc6-4360-bfbc-e44ccfe5fa35",
+    "type": "shipment.cancelled",
+    "orderId": "b8faa5a6-d46c-491f-908b-8c5ac267d850",
+    "occurredAt": "2026-12-19T21:06:07.010Z",
+    "source": "shipping",
+    "status": "CANCELLED"
+  },
+  {
+    "eventId": "f2449e02-2212-41e8-8253-0ddef0a1b4ee",
+    "type": "shipment.prepared",
+    "orderId": "b8faa5a6-d46c-491f-908b-8c5ac267d850",
+    "occurredAt": "2026-12-19T21:06:06.903Z",
+    "source": "shipping",
+    "status": "PREPARING"
+  },
+  {
+    "eventId": "2152d161-56b9-4643-a4b7-e64b5239ae7a",
+    "type": "payment.refunded",
+    "orderId": "b8faa5a6-d46c-491f-908b-8c5ac267d850",
+    "occurredAt": "2026-12-19T21:06:07.069Z",
+    "source": "payments",
+    "status": "REFUNDED",
+    "amount": 8499
+  },
+  {
+    "eventId": "c0096ccc-2d89-431f-84b7-fd5d3140152d",
+    "type": "order.cancelled",
+    "orderId": "b8faa5a6-d46c-491f-908b-8c5ac267d850",
+    "occurredAt": "2026-12-19T21:06:07.104Z",
+    "source": "orders",
+    "status": "CANCELLED"
+  },
+  {
+    "eventId": "5d0de9e6-dc3b-4f5c-a7fe-ac6d5ddbc00e",
+    "type": "payment.captured",
+    "orderId": "b8faa5a6-d46c-491f-908b-8c5ac267d850",
+    "occurredAt": "2026-12-19T21:06:06.404Z",
+    "source": "payments",
+    "status": "SUCCESS",
+    "amount": 8499
+  },
+  {
+    "eventId": "b6b1b58d-7557-46ac-b521-15f53007509f",
+    "type": "order.created",
+    "orderId": "b8faa5a6-d46c-491f-908b-8c5ac267d850",
+    "occurredAt": "2026-12-19T21:06:04.430Z",
+    "source": "orders",
+    "status": "PENDING_PAYMENT"
+  },
+  {
+    "eventId": "ec242733-04dd-477c-9f94-e17f897a4791",
+    "type": "order.cancelled",
+    "orderId": "15773dd3-b138-436c-a9bd-7a5602b15db0",
+    "occurredAt": "2026-12-19T21:06:01.605Z",
+    "source": "orders",
+    "status": "CANCELLED"
+  },
+  {
+    "eventId": "1cd6e41c-930f-40d5-bd04-c527f553cbfb",
+    "type": "shipment.cancelled",
+    "orderId": "15773dd3-b138-436c-a9bd-7a5602b15db0",
+    "occurredAt": "2026-12-19T21:06:01.482Z",
+    "source": "shipping",
+    "status": "CANCELLED"
+  },
+  {
+    "eventId": "76df021c-f748-4400-a48e-170dfb06fbdf",
+    "type": "payment.refunded",
+    "orderId": "15773dd3-b138-436c-a9bd-7a5602b15db0",
+    "occurredAt": "2026-12-19T21:06:01.564Z",
+    "source": "payments",
+    "status": "REFUNDED",
+    "amount": 8499
+  },
+  {
+    "eventId": "c1b9642c-78db-4e74-b794-3b21fa22767b",
+    "type": "shipment.prepared",
+    "orderId": "15773dd3-b138-436c-a9bd-7a5602b15db0",
+    "occurredAt": "2026-12-19T21:06:00.153Z",
+    "source": "shipping",
+    "status": "PREPARING"
+  },
+  {
+    "eventId": "274f42aa-418f-4ae3-a1e6-15ef3eac86f7",
+    "type": "payment.captured",
+    "orderId": "15773dd3-b138-436c-a9bd-7a5602b15db0",
+    "occurredAt": "2026-12-19T21:05:59.753Z",
+    "source": "payments",
+    "status": "SUCCESS",
+    "amount": 8499
+  },
+  {
+    "eventId": "79a90f6f-2d53-4cbf-ac20-5489ab440cdf",
+    "type": "order.created",
+    "orderId": "15773dd3-b138-436c-a9bd-7a5602b15db0",
+    "occurredAt": "2026-12-19T21:05:58.278Z",
+    "source": "orders",
+    "status": "PENDING_PAYMENT"
+  },
+  {
+    "eventId": "356fd4df-b60c-42c1-8008-597011f86d2b",
+    "type": "order.cancelled",
+    "orderId": "02064d41-8d12-4b18-8886-f32117f6df00",
+    "occurredAt": "2026-12-19T21:05:54.753Z",
+    "source": "orders",
+    "status": "CANCELLED"
+  },
+  {
+    "eventId": "1bbb5c23-b6c3-4589-9867-9686b14777e7",
+    "type": "shipment.cancelled",
+    "orderId": "02064d41-8d12-4b18-8886-f32117f6df00",
+    "occurredAt": "2026-12-19T21:05:54.522Z",
+    "source": "shipping",
+    "status": "CANCELLED"
+  },
+  {
+    "eventId": "a72af0bd-56f3-4422-ac9c-807f0bad1731",
+    "type": "payment.refunded",
+    "orderId": "02064d41-8d12-4b18-8886-f32117f6df00",
+    "occurredAt": "2026-12-19T21:05:54.619Z",
+    "source": "payments",
+    "status": "REFUNDED",
+    "amount": 8499
+  },
+  {
+    "eventId": "7434a465-c375-4c4b-9a8e-6bb4ef25da3a",
+    "type": "payment.captured",
+    "orderId": "02064d41-8d12-4b18-8886-f32117f6df00",
+    "occurredAt": "2026-12-19T21:05:09.460Z",
+    "source": "payments",
+    "status": "SUCCESS",
+    "amount": 8499
+  },
+  {
+    "eventId": "15c450e5-b09a-4e99-ba0e-7f93bc4de2ab",
+    "type": "shipment.prepared",
+    "orderId": "02064d41-8d12-4b18-8886-f32117f6df00",
+    "occurredAt": "2026-12-19T21:05:09.676Z",
+    "source": "shipping",
+    "status": "PREPARING"
+  },
+  {
+    "eventId": "7a96ed0a-27d1-43b3-9625-99a20e51debe",
+    "type": "order.created",
+    "orderId": "02064d41-8d12-4b18-8886-f32117f6df00",
+    "occurredAt": "2026-12-19T21:05:04.236Z",
+    "source": "orders",
+    "status": "PENDING_PAYMENT"
+  },
+  {
+    "eventId": "24c52832-7a8e-4b94-bc00-475e17eb1733",
+    "type": "shipment.cancelled",
+    "orderId": "649ed5a3-daa6-4919-86dc-6fcdc22d52e9",
+    "occurredAt": "2026-12-19T21:05:03.320Z",
+    "source": "shipping",
+    "status": "CANCELLED"
+  },
+  {
+    "eventId": "7d9468d9-03ea-4262-bc0a-bc2ea5add80b",
+    "type": "order.cancelled",
+    "orderId": "649ed5a3-daa6-4919-86dc-6fcdc22d52e9",
+    "occurredAt": "2026-12-19T21:05:03.397Z",
+    "source": "orders",
+    "status": "CANCELLED"
+  },
+  {
+    "eventId": "5924e7e7-ce8d-4f59-86b5-2f1d34f8a105",
+    "type": "payment.refunded",
+    "orderId": "649ed5a3-daa6-4919-86dc-6fcdc22d52e9",
+    "occurredAt": "2026-12-19T21:05:03.358Z",
+    "source": "payments",
+    "status": "REFUNDED",
+    "amount": 8499
+  },
+  {
+    "eventId": "73823412-cc28-496a-b1e1-a60bce485376",
+    "type": "shipment.prepared",
+    "orderId": "649ed5a3-daa6-4919-86dc-6fcdc22d52e9",
+    "occurredAt": "2026-12-19T21:05:01.881Z",
+    "source": "shipping",
+    "status": "PREPARING"
+  },
+  {
+    "eventId": "70d021b4-8def-46d0-92fc-2e95a6f23609",
+    "type": "payment.captured",
+    "orderId": "649ed5a3-daa6-4919-86dc-6fcdc22d52e9",
+    "occurredAt": "2026-12-19T21:05:01.107Z",
+    "source": "payments",
+    "status": "SUCCESS",
+    "amount": 8499
+  },
+  {
+    "eventId": "126cc866-1056-42ca-a0a0-569b1a784e4a",
+    "type": "order.created",
+    "orderId": "649ed5a3-daa6-4919-86dc-6fcdc22d52e9",
+    "occurredAt": "2026-12-19T21:05:00.336Z",
+    "source": "orders",
+    "status": "PENDING_PAYMENT"
+  },
+  {
+    "eventId": "3be711fe-b9d7-4bfa-aa0b-042347c28ac2",
+    "type": "shipment.cancelled",
+    "orderId": "ecae3fd7-e653-44f0-a185-6fa96b116cb7",
+    "occurredAt": "2026-12-17T11:50:53.621Z",
+    "source": "shipping",
+    "status": "CANCELLED"
+  },
+  {
+    "eventId": "9a72f97a-8158-46ec-be86-1abd0ea4ed82",
+    "type": "order.cancelled",
+    "orderId": "ecae3fd7-e653-44f0-a185-6fa96b116cb7",
+    "occurredAt": "2026-12-17T11:50:53.687Z",
+    "source": "orders",
+    "status": "CANCELLED"
+  },
+  {
+    "eventId": "97298f34-d90f-417b-8ce5-d325f7612fdd",
+    "type": "payment.refunded",
+    "orderId": "ecae3fd7-e653-44f0-a185-6fa96b116cb7",
+    "occurredAt": "2026-12-17T11:50:53.653Z",
+    "source": "payments",
+    "status": "REFUNDED",
+    "amount": 8499
+  },
+  {
+    "eventId": "77ca476a-3a16-43ed-bcd4-a118cdb600b5",
+    "type": "payment.captured",
+    "orderId": "ecae3fd7-e653-44f0-a185-6fa96b116cb7",
+    "occurredAt": "2026-12-17T11:49:41.221Z",
+    "source": "payments",
+    "status": "SUCCESS",
+    "amount": 8499
+  },
+  {
+    "eventId": "98dc7082-c341-4ff6-953f-e4640e93e26a",
+    "type": "shipment.prepared",
+    "orderId": "ecae3fd7-e653-44f0-a185-6fa96b116cb7",
+    "occurredAt": "2026-12-17T11:49:41.314Z",
+    "source": "shipping",
+    "status": "PREPARING"
+  },
+  {
+    "eventId": "b7003aac-63d4-469b-89c0-a31751d31073",
+    "type": "order.created",
+    "orderId": "ecae3fd7-e653-44f0-a185-6fa96b116cb7",
+    "occurredAt": "2026-12-17T11:49:37.446Z",
+    "source": "orders",
+    "status": "PENDING_PAYMENT"
+  },
+  {
+    "eventId": "b713ed6f-9c53-480b-a9d4-453584693d07",
+    "type": "shipment.cancelled",
+    "orderId": "dda9d865-266f-407f-9963-5bdfb18ba078",
+    "occurredAt": "2026-12-17T11:47:22.900Z",
+    "source": "shipping",
+    "status": "CANCELLED"
+  },
+  {
+    "eventId": "c0da7f2f-7e4b-4fca-8571-cba74b19e747",
+    "type": "order.cancelled",
+    "orderId": "dda9d865-266f-407f-9963-5bdfb18ba078",
+    "occurredAt": "2026-12-17T11:47:22.954Z",
+    "source": "orders",
+    "status": "CANCELLED"
+  },
+  {
+    "eventId": "37c8344e-fc1c-4dc1-a47e-6e1c65f4a405",
+    "type": "payment.refunded",
+    "orderId": "dda9d865-266f-407f-9963-5bdfb18ba078",
+    "occurredAt": "2026-12-17T11:47:22.929Z",
+    "source": "payments",
+    "status": "REFUNDED",
+    "amount": 8499
+  },
+  {
+    "eventId": "9de7148d-339e-44e4-ae3c-d14cd510156f",
+    "type": "payment.captured",
+    "orderId": "dda9d865-266f-407f-9963-5bdfb18ba078",
+    "occurredAt": "2026-12-17T11:47:22.633Z",
+    "source": "payments",
+    "status": "SUCCESS",
+    "amount": 8499
+  },
+  {
+    "eventId": "13d47283-15b1-4b15-a7c8-5fe9eea081e4",
+    "type": "shipment.prepared",
+    "orderId": "dda9d865-266f-407f-9963-5bdfb18ba078",
+    "occurredAt": "2026-12-17T11:47:22.728Z",
+    "source": "shipping",
+    "status": "PREPARING"
+  },
+  {
+    "eventId": "7e8accfe-0f02-4c7d-bb4e-9c5a4abd9c2b",
+    "type": "order.created",
+    "orderId": "dda9d865-266f-407f-9963-5bdfb18ba078",
+    "occurredAt": "2026-12-17T11:47:21.445Z",
+    "source": "orders",
+    "status": "PENDING_PAYMENT"
+  },
+  {
+    "eventId": "8fa9ed08-7979-48ff-9fa5-4751443b68d3",
+    "type": "shipment.cancelled",
+    "orderId": "3047dfe5-50ad-4c56-a05a-cabf038f6fef",
+    "occurredAt": "2026-12-17T11:47:20.888Z",
+    "source": "shipping",
+    "status": "CANCELLED"
+  },
+  {
+    "eventId": "e1518dba-e26c-4770-87b5-914c30b3c5bc",
+    "type": "order.cancelled",
+    "orderId": "3047dfe5-50ad-4c56-a05a-cabf038f6fef",
+    "occurredAt": "2026-12-17T11:47:20.967Z",
+    "source": "orders",
+    "status": "CANCELLED"
+  },
+  {
+    "eventId": "4212094f-919a-4a96-8a90-2c0c51697103",
+    "type": "payment.refunded",
+    "orderId": "3047dfe5-50ad-4c56-a05a-cabf038f6fef",
+    "occurredAt": "2026-12-17T11:47:20.930Z",
+    "source": "payments",
+    "status": "REFUNDED",
+    "amount": 8499
+  },
+  {
+    "eventId": "a1010a19-d9f4-4e23-bef5-887d5e2b3a31",
+    "type": "shipment.prepared",
+    "orderId": "3047dfe5-50ad-4c56-a05a-cabf038f6fef",
+    "occurredAt": "2026-12-17T11:47:19.682Z",
+    "source": "shipping",
+    "status": "PREPARING"
+  },
+  {
+    "eventId": "0c4f2012-5330-449a-afba-30278b30cf1e",
+    "type": "payment.captured",
+    "orderId": "3047dfe5-50ad-4c56-a05a-cabf038f6fef",
+    "occurredAt": "2026-12-17T11:47:19.211Z",
+    "source": "payments",
+    "status": "SUCCESS",
+    "amount": 8499
+  },
+  {
+    "eventId": "0804be64-e49f-4eb3-a686-7c79ef38c5e5",
+    "type": "order.created",
+    "orderId": "3047dfe5-50ad-4c56-a05a-cabf038f6fef",
+    "occurredAt": "2026-12-17T11:47:19.062Z",
+    "source": "orders",
+    "status": "PENDING_PAYMENT"
+  },
+  {
+    "eventId": "d105836a-ff32-4666-975f-22c657e11ff3",
+    "type": "payment.imported",
+    "orderId": "396bfaed-0431-401b-8300-4cbcef1ce02a",
+    "occurredAt": "2026-12-17T11:45:40.505Z",
+    "source": "payments",
+    "status": "REFUNDED",
+    "amount": 8499
+  },
+  {
+    "eventId": "28cfb653-625d-4a72-abbb-4a3e58a093ec",
+    "type": "payment.imported",
+    "orderId": "8e88c212-86f6-476f-977c-43af7664d7d0",
+    "occurredAt": "2026-12-17T11:45:40.438Z",
+    "source": "payments",
+    "status": "REFUNDED",
+    "amount": 8499
+  },
+  {
+    "eventId": "e95f1e31-a91c-4a30-9869-208eecfab9ec",
+    "type": "payment.imported",
+    "orderId": "98b37d7b-0c24-42f8-a8c6-dc5763677507",
+    "occurredAt": "2026-12-17T11:45:40.545Z",
+    "source": "payments",
+    "status": "REFUNDED",
+    "amount": 8499
+  },
+  {
+    "eventId": "7fb06cd6-d488-4fb0-9699-32d0d683ce1a",
+    "type": "payment.imported",
+    "orderId": "0ab883e7-c05b-4bee-9135-e9bf83569cce",
+    "occurredAt": "2026-12-17T11:45:40.529Z",
+    "source": "payments",
+    "status": "REFUNDED",
+    "amount": 8499
+  },
+  {
+    "eventId": "7ac89a5b-6989-4007-9c63-716d4939fee2",
+    "type": "payment.imported",
+    "orderId": "16d122cc-cfdb-4c9c-8208-77a0638ba6f5",
+    "occurredAt": "2026-12-17T11:45:40.497Z",
+    "source": "payments",
+    "status": "REFUNDED",
+    "amount": 8499
+  }
+]

@@ -1,0 +1,176 @@
+{
+  "started": "2026-12-19T21:05:55.628Z",
+  "ended": "2026-12-19T21:06:11.515Z",
+  "stack": "Docker Compose, Gateway, Auth, Orders, Inventory, Shipping, Payment, RabbitMQ, Kafka, PostgreSQL et Dashboard",
+  "results": [
+    {
+      "test": "Accès sans authentification refusé",
+      "details": {
+        "payments": 401,
+        "dashboard": 403
+      },
+      "at": "2026-12-19T21:05:57.288Z",
+      "status": "PASS"
+    },
+    {
+      "test": "Réservation du stock et rejet du moyen de paiement invalide",
+      "details": {
+        "orderId": "15773dd3-b138-436c-a9bd-7a5602b15db0",
+        "stockBefore": 12,
+        "stockReserved": 11
+      },
+      "at": "2026-12-19T21:05:59.146Z",
+      "status": "PASS"
+    },
+    {
+      "test": "Paiement CARD via Gateway, Orders et Payment, relecture et répétition sans doublon",
+      "details": {
+        "orderId": "15773dd3-b138-436c-a9bd-7a5602b15db0",
+        "paymentId": "38edafc7-5ff0-4497-a4ed-2379afae93d6",
+        "amount": 8499,
+        "status": "SUCCESS"
+      },
+      "at": "2026-12-19T21:06:00.658Z",
+      "status": "PASS"
+    },
+    {
+      "test": "Un autre client ne peut pas consulter le paiement",
+      "details": {
+        "http": 403,
+        "listSize": 0
+      },
+      "at": "2026-12-19T21:06:01.227Z",
+      "status": "PASS"
+    },
+    {
+      "test": "Livraison RabbitMQ et agrégation Kafka de trois services",
+      "details": {
+        "before": {
+          "orders": 5,
+          "cancelledOrders": 5,
+          "shipments": 5,
+          "payments": 10,
+          "activePayments": 0,
+          "refunds": 10,
+          "gross": "84990.00",
+          "refunded": "84990.00",
+          "net": "0"
+        },
+        "afterCapture": {
+          "orders": 6,
+          "cancelledOrders": 5,
+          "shipments": 6,
+          "payments": 11,
+          "activePayments": 1,
+          "refunds": 10,
+          "gross": "93489.00",
+          "refunded": "84990.00",
+          "net": "8499.00"
+        }
+      },
+      "at": "2026-12-19T21:06:01.339Z",
+      "status": "PASS"
+    },
+    {
+      "test": "Saga après rejet de l’adresse, annulation par Orders et second appel sans effet",
+      "details": {
+        "shippingHttp": 400,
+        "orders": "CANCELLED",
+        "shipment": "CANCELLED",
+        "payment": "REFUNDED",
+        "stockRestored": 12,
+        "recapture": 409
+      },
+      "at": "2026-12-19T21:06:04.280Z",
+      "status": "PASS"
+    },
+    {
+      "test": "Clé interne et validation des montants",
+      "details": {
+        "forbidden": 403,
+        "invalidAmounts": [
+          0,
+          -1,
+          1.001
+        ],
+        "expected": 400
+      },
+      "at": "2026-12-19T21:06:06.692Z",
+      "status": "PASS"
+    },
+    {
+      "test": "Huit captures simultanées et conflit de montant",
+      "details": {
+        "requests": 8,
+        "uniquePayments": 1,
+        "id": "22dc44c3-afe0-43fb-a965-658649d86089",
+        "conflictingTotal": 409
+      },
+      "at": "2026-12-19T21:06:06.692Z",
+      "status": "PASS"
+    },
+    {
+      "test": "Annulation avant capture, débit tardif bloqué",
+      "details": {
+        "http": 409
+      },
+      "at": "2026-12-19T21:06:06.693Z",
+      "status": "PASS"
+    },
+    {
+      "test": "Erreur avant COMMIT, annulation du paiement et de son événement",
+      "details": {
+        "paymentRows": 0,
+        "outboxRows": 0
+      },
+      "at": "2026-12-19T21:06:06.693Z",
+      "status": "PASS"
+    },
+    {
+      "test": "Paiement CASH puis remboursement",
+      "details": {
+        "orderId": "b8faa5a6-d46c-491f-908b-8c5ac267d850",
+        "paymentId": "22dc44c3-afe0-43fb-a965-658649d86089",
+        "amount": 8499
+      },
+      "at": "2026-12-19T21:06:07.161Z",
+      "status": "PASS"
+    },
+    {
+      "test": "CQRS après compensation, montant net rétabli",
+      "details": {
+        "orders": 7,
+        "cancelledOrders": 7,
+        "shipments": 7,
+        "payments": 12,
+        "activePayments": 0,
+        "refunds": 12,
+        "gross": "101988.00",
+        "refunded": "101988.00",
+        "net": "0"
+      },
+      "at": "2026-12-19T21:06:08.214Z",
+      "status": "PASS"
+    },
+    {
+      "test": "Contrôle des deux bases PostgreSQL et de la file d’envoi",
+      "details": {
+        "records": [
+          "CARD|REFUNDED|1|8499.00",
+          "CASH|REFUNDED|1|8499.00"
+        ],
+        "events": [
+          "order.cancelled|2",
+          "order.created|2",
+          "payment.captured|2",
+          "payment.refunded|2",
+          "shipment.cancelled|2",
+          "shipment.prepared|2"
+        ],
+        "pending": 0
+      },
+      "at": "2026-12-19T21:06:11.515Z",
+      "status": "PASS"
+    }
+  ]
+}

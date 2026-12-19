@@ -1,0 +1,112 @@
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {dc} from './dc.mjs';
+import {save,until,request,dashboard,sql} from './helpers.mjs';
+
+const results=[];
+const started=new Date();
+function pass(test,details){
+  results.push({test,details,at:new Date(),status:'PASS'});
+  console.log('PASS',test);
+}
+const customer={name:'Test Lab8',city:'Casablanca',address:'1 Rue du Test'};
+await until(()=>request('/products/1'));
+const login=body=>request('/api/auth/login',{body});
+const {token,user}=await login({email:'demo@msoa.shop',password:'demo123'});
+const get=path=>request(path,{token});
+const post=(path,body,status=200)=>request(path,{token,body,status});
+const stock=async()=> (await get('/api/inventory/1')).stock;
+const cancel=id=>post('/api/orders/'+id+'/cancel',{});
+const byOrder=id=>get('/api/payments/order/'+id);
+const shipment=id=>get('/api/shipments/order/'+id);
+const pay=(o,method='CARD',status)=>post('/api/payments',{orderId:o.id,method},status);
+const create=async()=>{
+  const order=await post('/api/orders',{userId:user.id,customer,items:[{productId:1,quantity:1}]});
+  assert.equal(order.status,'PENDING_PAYMENT');
+  return order;
+};
+const before=await dashboard();
+const inventory=await stock();
+await request('/api/payments',{status:401});
+await dashboard(false);
+pass('Accès sans authentification refusé',{payments:401,dashboard:403});
+const o=await create();
+assert.equal(await stock(),inventory-1);
+await pay(o,'BITCOIN',400);
+await request('/api/payments/order/'+o.id,{token,status:404});
+pass('Réservation du stock et rejet du moyen de paiement invalide',{orderId:o.id,stockBefore:inventory,stockReserved:inventory-1});
+const paid=await pay(o);
+assert.equal(paid.status,'SUCCESS');
+assert.equal(paid.amount,o.total);
+assert.equal((await pay(o)).id,paid.id);
+assert.equal((await byOrder(o.id)).id,paid.id);
+assert.equal((await get('/api/orders/'+o.id)).status,'PAID');
+assert.equal((await get('/api/payments')).filter(p=>p.orderId===o.id).length,1);
+pass('Paiement CARD via Gateway, Orders et Payment, relecture et répétition sans doublon',
+ {orderId:o.id,paymentId:paid.id,amount:paid.amount,status:paid.status});
+const other={email:randomUUID()+'@example.org',password:randomUUID()};
+await post('/api/auth/register',{name:'Other',...other});
+const bob=(await login(other)).token;
+await request('/api/payments/order/'+o.id,{token:bob,status:403});
+assert.deepEqual(await request('/api/payments',{token:bob}),[]);
+pass('Un autre client ne peut pas consulter le paiement',{http:403,listSize:0});
+await until(async()=>assert.equal((await shipment(o.id)).status,'PREPARING'));
+const mid=await until(async()=>{
+  const d=await dashboard();
+  assert.equal(d.payments,before.payments+1);
+  assert.equal(d.shipments,before.shipments+1);
+  assert.equal(d.orders,before.orders+1);
+  assert.equal(Number(d.net),Number(before.net)+paid.amount);
+  return d;
+});
+pass('Livraison RabbitMQ et agrégation Kafka de trois services',{before,afterCapture:mid});
+// Cause a real business rejection. The driver requests cancellation and Orders coordinates the compensations.
+await post('/api/shipments',{orderId:o.id,address:{...customer,city:'Rabat'}},400);
+assert.equal((await cancel(o.id)).status,'CANCELLED');
+assert.equal((await cancel(o.id)).status,'CANCELLED');
+assert.equal((await shipment(o.id)).status,'CANCELLED');
+assert.equal((await byOrder(o.id)).status,'REFUNDED');
+assert.equal(await stock(),inventory);
+await pay(o,'CARD',409);
+pass('Saga après rejet de l’adresse, annulation par Orders et second appel sans effet',
+ {shippingHttp:400,orders:'CANCELLED',shipment:'CANCELLED',payment:'REFUNDED',stockRestored:inventory,recapture:409});
+const cash=await create();
+const checks=JSON.parse(dc(['exec','-T','-e','TEST_ORDER='+JSON.stringify(cash),'payments','node','--input-type=module','-'],
+  {input:readFileSync(new URL('internal-test.mjs',import.meta.url))}));
+pass('Clé interne et validation des montants',checks.validation);
+pass('Huit captures simultanées et conflit de montant',checks.concurrency);
+pass('Annulation avant capture, débit tardif bloqué',{http:checks.lateCapture});
+pass('Erreur avant COMMIT, annulation du paiement et de son événement',checks.rollback);
+const p=await pay(cash,'CASH');
+assert.equal(p.id,checks.concurrency.id);
+assert.equal(p.method,'CASH');
+await until(async()=>assert.equal((await shipment(cash.id)).status,'PREPARING'));
+await cancel(cash.id);
+assert.equal((await byOrder(cash.id)).status,'REFUNDED');
+assert.equal(await stock(),inventory);
+pass('Paiement CASH puis remboursement',{orderId:cash.id,paymentId:p.id,amount:p.amount});
+const after=await until(async()=>{
+  const d=await dashboard();
+  assert.equal(d.payments,before.payments+2);
+  assert.equal(d.refunds,before.refunds+2);
+  assert.equal(d.cancelledOrders,before.cancelledOrders+2);
+  assert.equal(d.orders,before.orders+2);
+  assert.equal(d.shipments,before.shipments+2);
+  assert.equal(Number(d.gross),Number(before.gross)+paid.amount+p.amount);
+  assert.equal(Number(d.net),Number(before.net));
+  return d;
+});
+pass('CQRS après compensation, montant net rétabli',after);
+assert.match(o.id,/^[a-f0-9-]{36}$/);
+assert.match(cash.id,/^[a-f0-9-]{36}$/);
+const filter="order_id IN ('"+o.id+"','"+cash.id+"')";
+const events=sql('SELECT kind,count(*) FROM processed WHERE '+filter+' GROUP BY kind ORDER BY kind',true);
+assert.match(events,/payment.captured\|2/);
+assert.match(events,/payment.refunded\|2/);
+const records=sql('SELECT method,status,count(*),sum(amount) FROM payments WHERE '+filter+' GROUP BY method,status ORDER BY method');
+assert.match(records,/CARD\|REFUNDED\|1/);
+assert.match(records,/CASH\|REFUNDED\|1/);
+assert.equal(sql('SELECT count(*) FROM outbox'),'0');
+pass('Contrôle des deux bases PostgreSQL et de la file d’envoi',{records:records.split('\n'),events:events.split('\n'),pending:0});
+save('tests.json',{started,ended:new Date(),stack:'Docker Compose, Gateway, Auth, Orders, Inventory, Shipping, Payment, RabbitMQ, Kafka, PostgreSQL et Dashboard',results});

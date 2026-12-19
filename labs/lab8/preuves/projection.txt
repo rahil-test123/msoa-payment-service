@@ -1,0 +1,18 @@
+$ SELECT kind,count(*) FROM processed GROUP BY kind ORDER BY kind;
+        kind        | count
+--------------------+-------
+ order.cancelled    |     8
+ order.created      |     8
+ payment.captured   |     8
+ payment.imported   |     5
+ payment.refunded   |     8
+ shipment.cancelled |     8
+ shipment.prepared  |     8
+(7 rows)
+
+$ SELECT order_state,shipment_state,payment_state,count(*) FROM summary GROUP BY 1,2,3;
+ order_state | shipment_state | payment_state | count
+-------------+----------------+---------------+-------
+             |                | REFUNDED      |     5
+ CANCELLED   | CANCELLED      | REFUNDED      |     8
+(2 rows)

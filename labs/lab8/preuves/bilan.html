@@ -1,0 +1,129 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 8 — Preuves Payment</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#183146;font:16px/1.5 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:36px 5%;background:white}
+header{border-top:5px solid #0c7169;padding-top:20px}small{font-size:13px;color:#436578;font-weight:600}
+h1{font-size:34px;letter-spacing:-1px;margin:6px 0}h2{font-size:20px;margin-top:30px}
+b{color:#00645c}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px;border-bottom:1px solid #d5e1e9}th:first-child,td:first-child{text-align:left}th{background:#edf4f7}
+summary{cursor:pointer;padding:10px 0;font-weight:550}details{border-bottom:1px solid #d5e1e9;break-inside:avoid}
+summary::before{content:"Réussi  ";color:#00645c;font-size:14px;margin-right:8px}pre{padding:12px;background:#f2f5f8;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}code{overflow-wrap:anywhere}a{color:#00645c}footer{margin-top:30px}
+@media(max-width:570px){table{font-size:12px}th,td{padding:4px}h1{font-size:27px}}
+@media print{main{padding:0}body{font-size:11pt}summary{padding:4px}h2{break-after:avoid}}
+</style><main>
+<header><small>LAB 8 &nbsp; / &nbsp; RAHIL MSOUHLI &nbsp; / &nbsp; 19/12/2026</small><h1>Payment — résultats des essais</h1>
+<b>13 contrôles d’intégration réussis</b> sur Docker Compose. Les paiements et remboursements sont simulés. Les bases de données et les courtiers de messages sont réels.</header>
+<h2>Migration de SQLite vers PostgreSQL</h2>
+<p>5 paiements du Lab 7 vérifiés champ par champ. Le second passage a ajouté 0 ligne. Les 10 vérifications de compatibilité SQLite ont réussi.</p>
+<h2>Évolution du tableau de bord</h2>
+<table><thead><tr><th>Étape</th><th>Paiements</th><th>Remboursés</th><th>Montant net</th></tr></thead><tbody>
+<tr><td>Avant les tests</td><td>10</td><td>10</td><td>0,00</td></tr><tr><td>Après capture CARD</td><td>11</td><td>10</td><td>8 499,00</td></tr><tr><td>Après les deux annulations</td><td>12</td><td>12</td><td>0,00</td></tr><tr><td>Après reprise et remboursement</td><td>13</td><td>13</td><td>0,00</td></tr>
+</tbody></table>
+<p>Huit demandes simultanées ont créé un seul paiement. Dans le scénario de rejet de l’adresse, le client de test a demandé l’annulation à Orders. Payment a remboursé le client et le stock est revenu à 12 unités.</p>
+<h2>Panne de Kafka et persistance</h2>
+<p>Le conteneur PostgreSQL <code>6abd88b106db</code> a été remplacé par <code>7fe0341eeb54</code>. Les 13 lignes ont conservé la même empreinte SHA-256. L’événement resté en attente a été traité une seule fois après reprise.</p>
+<pre>78c8e2389017d6b04ed72784ee5eb079c2c5fb6b4060964bb4735f5dac255727</pre>
+<h2>Contrôles détaillés</h2><p>Ouvrir une ligne pour voir les valeurs observées.</p><details><summary>Accès sans authentification refusé</summary><pre>{
+  "payments": 401,
+  "dashboard": 403
+}</pre></details>
+<details><summary>Réservation du stock et rejet du moyen de paiement invalide</summary><pre>{
+  "orderId": "15773dd3-b138-436c-a9bd-7a5602b15db0",
+  "stockBefore": 12,
+  "stockReserved": 11
+}</pre></details>
+<details><summary>Paiement CARD via Gateway, Orders et Payment, relecture et répétition sans doublon</summary><pre>{
+  "orderId": "15773dd3-b138-436c-a9bd-7a5602b15db0",
+  "paymentId": "38edafc7-5ff0-4497-a4ed-2379afae93d6",
+  "amount": 8499,
+  "status": "SUCCESS"
+}</pre></details>
+<details><summary>Un autre client ne peut pas consulter le paiement</summary><pre>{
+  "http": 403,
+  "listSize": 0
+}</pre></details>
+<details><summary>Livraison RabbitMQ et agrégation Kafka de trois services</summary><pre>{
+  "before": {
+    "orders": 5,
+    "cancelledOrders": 5,
+    "shipments": 5,
+    "payments": 10,
+    "activePayments": 0,
+    "refunds": 10,
+    "gross": "84990.00",
+    "refunded": "84990.00",
+    "net": "0"
+  },
+  "afterCapture": {
+    "orders": 6,
+    "cancelledOrders": 5,
+    "shipments": 6,
+    "payments": 11,
+    "activePayments": 1,
+    "refunds": 10,
+    "gross": "93489.00",
+    "refunded": "84990.00",
+    "net": "8499.00"
+  }
+}</pre></details>
+<details><summary>Saga après rejet de l’adresse, annulation par Orders et second appel sans effet</summary><pre>{
+  "shippingHttp": 400,
+  "orders": "CANCELLED",
+  "shipment": "CANCELLED",
+  "payment": "REFUNDED",
+  "stockRestored": 12,
+  "recapture": 409
+}</pre></details>
+<details><summary>Clé interne et validation des montants</summary><pre>{
+  "forbidden": 403,
+  "invalidAmounts": [
+    0,
+    -1,
+    1.001
+  ],
+  "expected": 400
+}</pre></details>
+<details><summary>Huit captures simultanées et conflit de montant</summary><pre>{
+  "requests": 8,
+  "uniquePayments": 1,
+  "id": "22dc44c3-afe0-43fb-a965-658649d86089",
+  "conflictingTotal": 409
+}</pre></details>
+<details><summary>Annulation avant capture, débit tardif bloqué</summary><pre>{
+  "http": 409
+}</pre></details>
+<details><summary>Erreur avant COMMIT, annulation du paiement et de son événement</summary><pre>{
+  "paymentRows": 0,
+  "outboxRows": 0
+}</pre></details>
+<details><summary>Paiement CASH puis remboursement</summary><pre>{
+  "orderId": "b8faa5a6-d46c-491f-908b-8c5ac267d850",
+  "paymentId": "22dc44c3-afe0-43fb-a965-658649d86089",
+  "amount": 8499
+}</pre></details>
+<details><summary>CQRS après compensation, montant net rétabli</summary><pre>{
+  "orders": 7,
+  "cancelledOrders": 7,
+  "shipments": 7,
+  "payments": 12,
+  "activePayments": 0,
+  "refunds": 12,
+  "gross": "101988.00",
+  "refunded": "101988.00",
+  "net": "0"
+}</pre></details>
+<details><summary>Contrôle des deux bases PostgreSQL et de la file d’envoi</summary><pre>{
+  "records": [
+    "CARD|REFUNDED|1|8499.00",
+    "CASH|REFUNDED|1|8499.00"
+  ],
+  "events": [
+    "order.cancelled|2",
+    "order.created|2",
+    "payment.captured|2",
+    "payment.refunded|2",
+    "shipment.cancelled|2",
+    "shipment.prepared|2"
+  ],
+  "pending": 0
+}</pre></details>
+<footer><a href="tests.json">Tests</a> / <a href="migration.json">Migration</a> / <a href="reprise.json">Reprise</a> / <a href="kafka.json">Événements</a> / <a href="postgres.txt">SQL</a> / <a href="dashboard.json">API</a></footer></main></html>

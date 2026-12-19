@@ -1,0 +1,27 @@
+$ SHOW server_version;
+         server_version
+---------------------------------
+ 16.14 (Debian 16.14-1.pgdg13+1)
+(1 row)
+
+$ \dt
+              List of relations
+ Schema |       Name       | Type  |  Owner
+--------+------------------+-------+---------
+ public | cancelled_orders | table | payment
+ public | outbox           | table | payment
+ public | payments         | table | payment
+(3 rows)
+
+$ SELECT method,status,count(*),sum(amount) FROM payments GROUP BY method,status ORDER BY method;
+ method |  status  | count |   sum
+--------+----------+-------+----------
+ CARD   | REFUNDED |    10 | 84990.00
+ CASH   | REFUNDED |     3 | 25497.00
+(2 rows)
+
+$ SELECT count(*) AS pending FROM outbox;
+ pending
+---------
+       0
+(1 row)

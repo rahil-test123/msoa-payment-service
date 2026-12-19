@@ -1,0 +1,53 @@
+LAB 8 — DÉMONSTRATION DE PAYMENT
+Rahil Msouhli
+
+Ouvrir PowerShell et se placer dans le dépôt.
+Set-Location (Join-Path $HOME "Documents/ChatGPT/msoa-payment-service")
+
+1. Présenter les services
+node labs/lab8/dc.mjs ps
+
+« J’ai isolé le Lab 8 dans une pile Docker Compose. Payment écrit dans sa base PostgreSQL. Une seconde base stocke uniquement les données du tableau de bord. »
+Si les conteneurs sont arrêtés, utiliser d’abord la commande suivante.
+node labs/lab8/dc.mjs up -d --wait
+
+2. Montrer la migration
+Get-Content labs/lab8/preuves/migration.json
+node labs/lab8/import.mjs
+
+« J’ai repris les cinq paiements du Lab 7 et comparé tous leurs champs. Le second import ajoute zéro ligne. »
+Le fichier source est déjà présent sur ce poste. Ne pas le remplacer pendant la démonstration.
+
+3. Montrer les tables et le montant net
+node labs/lab8/dc.mjs exec -T payment-db psql -U payment -d payments -c "\dt"
+node labs/lab8/dc.mjs exec -T payment-db psql -U payment -d payments -c "SELECT method,status,count(*),sum(amount) FROM payments GROUP BY method,status;"
+node labs/lab8/helpers.mjs
+
+« L’API du tableau de bord lit la projection des événements Kafka. Comme toutes les commandes de test ont été remboursées, le net est nul. »
+
+4. Lancer les 13 vérifications
+node labs/lab8/test.mjs
+
+« Je teste la carte, les espèces, les accès et les appels simultanés. Après le rejet de l’adresse, mon scénario demande à Orders d’annuler. Payment rembourse et Inventory rétablit le stock. »
+Attendre la fin. Le script ajoute deux paiements puis les rembourse.
+
+5. Vérifier les événements dans le modèle de lecture
+node labs/lab8/dc.mjs exec -T dashboard-db psql -U dashboard -d dashboard -c "SELECT kind,count(*) FROM processed GROUP BY kind ORDER BY kind;"
+node labs/lab8/dc.mjs exec -T payment-db psql -U payment -d payments -c "SELECT count(*) AS messages_en_attente FROM outbox;"
+node labs/lab8/helpers.mjs
+
+« Les événements de commande, de paiement et de livraison ont été agrégés. La file d’envoi est vide une fois les messages transmis. »
+
+6. Expliquer la reprise après panne
+Get-Content labs/lab8/preuves/reprise.json
+
+« Kafka était coupé. Le paiement et son événement sont restés dans PostgreSQL. Après recréation du conteneur, l’empreinte SHA-256 des données est identique et le même événement est traité une fois. »
+
+Test de panne facultatif en direct, à exécuter seul. Il interrompt temporairement Kafka et Payment du Lab 8, recrée le conteneur payment-db et conserve son volume.
+node labs/lab8/recovery.mjs
+
+7. Afficher le compte rendu enregistré
+Start-Process .\labs\lab8\preuves\bilan.html
+
+La pile peut rester lancée. Pour la mettre en pause après le cours sans supprimer les volumes, exécuter la commande suivante.
+node labs/lab8/dc.mjs stop

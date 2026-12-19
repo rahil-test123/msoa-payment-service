@@ -1,0 +1,73 @@
+# Overlay for compose.yaml at the repository root
+x-db: &db
+  image: postgres:16
+  networks: [backend]
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+    interval: 3s
+    timeout: 3s
+    retries: 20
+services:
+  rabbitmq:
+    environment:
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "+S 2:2"
+    healthcheck:
+      test: ["CMD","bash","-c","exec 3<>/dev/tcp/127.0.0.1/5672"]
+      interval: 10s
+      timeout: 8s
+      retries: 30
+  kafka:
+    environment:
+      KAFKA_HEAP_OPTS: "-Xms128m -Xmx320m -XX:ActiveProcessorCount=2"
+    healthcheck:
+      test: ["CMD","bash","-c","exec 3<>/dev/tcp/127.0.0.1/9092"]
+      interval: 10s
+      timeout: 8s
+      retries: 30
+  payment-db:
+    <<: *db
+    environment:
+      POSTGRES_USER: payment
+      POSTGRES_DB: payments
+      POSTGRES_PASSWORD: ${PAYMENT_DB_PASSWORD:?run lab8 setup}
+    volumes: [payment-pg:/var/lib/postgresql/data]
+  dashboard-db:
+    <<: *db
+    environment:
+      POSTGRES_USER: dashboard
+      POSTGRES_DB: dashboard
+      POSTGRES_PASSWORD: ${DASHBOARD_DB_PASSWORD:?run lab8 setup}
+    volumes: [dashboard-pg:/var/lib/postgresql/data]
+  payments:
+    image: msoa-payment:lab8
+    build: { context: ., dockerfile: Dockerfile }
+    volumes: !override []
+    environment:
+      PGHOST: payment-db
+      PGUSER: payment
+      PGDATABASE: payments
+      PGPASSWORD: ${PAYMENT_DB_PASSWORD}
+      PAYMENT_STORE: postgres
+    depends_on:
+      payment-db: {condition: service_healthy}
+  dashboard:
+    image: msoa-payment:lab8
+    pull_policy: never
+    command: ["node","backend/services/payments/lab8/dashboard.mjs"]
+    networks: [backend]
+    environment:
+      PGHOST: dashboard-db
+      PGUSER: dashboard
+      PGPASSWORD: ${DASHBOARD_DB_PASSWORD}
+      PGDATABASE: dashboard
+      KAFKA_BROKERS: kafka:9092
+      INTERNAL_KEY: ${INTERNAL_KEY}
+      PORT: "8090"
+    ports: ["127.0.0.1:18890:8090"]
+    depends_on:
+      dashboard-db: {condition: service_healthy}
+      kafka: {condition: service_healthy}
+    restart: on-failure
+volumes:
+  payment-pg:
+  dashboard-pg:

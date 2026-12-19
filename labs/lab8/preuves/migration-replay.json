@@ -1,0 +1,18 @@
+{
+  "first": {
+    "at": "2026-12-19T21:04:03.134Z",
+    "sha256": "5273018f9250073ea10eeee8c9770a3ca8be3ba275ef054a270247ae05d1ab77",
+    "sourceRows": 5,
+    "inserted": 0,
+    "identical": 5,
+    "verified": 5
+  },
+  "second": {
+    "at": "2026-12-19T21:04:09.531Z",
+    "sha256": "5273018f9250073ea10eeee8c9770a3ca8be3ba275ef054a270247ae05d1ab77",
+    "sourceRows": 5,
+    "inserted": 0,
+    "identical": 5,
+    "verified": 5
+  }
+}

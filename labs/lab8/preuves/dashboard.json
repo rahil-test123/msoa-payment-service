@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-19T21:07:36.188Z",
+  "endpoint": "GET /api/dashboard/payments",
+  "totals": {
+    "orders": 8,
+    "cancelledOrders": 8,
+    "shipments": 8,
+    "payments": 13,
+    "activePayments": 0,
+    "refunds": 13,
+    "gross": "110487.00",
+    "refunded": "110487.00",
+    "net": "0"
+  }
+}

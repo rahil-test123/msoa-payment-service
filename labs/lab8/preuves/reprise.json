@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "started": "2026-12-19T21:06:11.784Z",
+  "ended": "2026-12-19T21:07:32.907Z",
+  "orderId": "78d08f3f-3dc4-487f-a60e-a2a74ba934a1",
+  "paymentId": "fb35dee1-9792-4d0c-8ba1-89372fd83885",
+  "oldDb": "6abd88b106db",
+  "newDb": "7fe0341eeb54",
+  "initial": {
+    "rows": 13,
+    "sha256": "78c8e2389017d6b04ed72784ee5eb079c2c5fb6b4060964bb4735f5dac255727",
+    "pending": "a517f08e-b1aa-41b5-bb85-55c28707f1b8"
+  },
+  "restored": {
+    "rows": 13,
+    "sha256": "78c8e2389017d6b04ed72784ee5eb079c2c5fb6b4060964bb4735f5dac255727",
+    "pending": "a517f08e-b1aa-41b5-bb85-55c28707f1b8"
+  },
+  "processedCopies": 1,
+  "before": {
+    "orders": 7,
+    "cancelledOrders": 7,
+    "shipments": 7,
+    "payments": 12,
+    "activePayments": 0,
+    "refunds": 12,
+    "gross": "101988.00",
+    "refunded": "101988.00",
+    "net": "0"
+  },
+  "after": {
+    "orders": 8,
+    "cancelledOrders": 7,
+    "shipments": 8,
+    "payments": 13,
+    "activePayments": 1,
+    "refunds": 12,
+    "gross": "110487.00",
+    "refunded": "101988.00",
+    "net": "8499.00"
+  },
+  "final": {
+    "orders": 8,
+    "cancelledOrders": 8,
+    "shipments": 8,
+    "payments": 13,
+    "activePayments": 0,
+    "refunds": 13,
+    "gross": "110487.00",
+    "refunded": "110487.00",
+    "net": "0"
+  }
+}
