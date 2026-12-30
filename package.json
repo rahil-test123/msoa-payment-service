@@ -11,7 +11,6 @@
     "setup": "node scripts/setup.mjs",
     "test": "node --test tests/payments.test.mjs",
     "test:container": "node scripts/test-container.mjs",
-    "test:compose": "node tests/compose.mjs",
     "test:labs": "node scripts/test-labs.mjs",
     "test:lab8": "node labs/lab8/test.mjs",
     "test:lab8:recovery": "node labs/lab8/recovery.mjs",
