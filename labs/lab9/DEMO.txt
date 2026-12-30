@@ -1,0 +1,53 @@
+LAB9 - PAYMENT
+
+« Ma partie concerne Payment. J'ai préparé HPA pour absorber la vente flash,
+la vérification JWT locale, OAuth 2.0 pour Accounting et mTLS pour protéger
+la communication Orders vers Payment. »
+
+1. Calcul HPA et preuve
+
+node labs/lab9/test-hpa.mjs
+Get-Content labs/lab9/preuves/hpa.json
+
+« La consommation CPU est 20 % en heures normales et 90 % pendant la vente
+flash. Avec trois Pods, HPA calcule 1 puis 4 Pods pour une cible de 70 %,
+avec des bornes de 1 à 6. »
+
+2. Manifestes Kubernetes
+
+kubectl apply -f labs/lab9/payment-resilience.yaml
+kubectl apply -f labs/lab9/hpa-payment.yaml
+kubectl -n lab7-payments get hpa payments
+kubectl -n lab7-payments top pods -l app=payments
+
+« Le Deployment réserve 200m CPU par Pod. Le HPA mesure la consommation CPU
+et adapte le nombre de replicas. »
+
+3. JWT
+
+node labs/lab9/test-jwt.mjs
+Get-Content labs/lab9/preuves/jwt.json
+
+« Payment valide la signature, l'expiration, l'issuer et l'audience localement.
+Sans token, avec un token invalide ou un mauvais issuer, la réponse est 401.
+Avec un token valide, la lecture est autorisée. »
+
+4. OAuth Accounting
+
+$env:PAYMENTS_URL = "http://127.0.0.1:8085"
+node labs/lab9/test-oauth.mjs
+Get-Content labs/lab9/preuves/oauth.json
+
+« Accounting utilise client_credentials et payments:read. Il peut lire les
+transactions. Un appel sans token ou avec un scope interdit est refusé. »
+
+5. mTLS
+
+node labs/lab9/test-mtls.mjs
+Get-Content labs/lab9/preuves/mtls.json
+
+« Orders présente un certificat signé par la CA de l'équipe. Payment accepte
+le certificat avec OU=orders. L'absence de certificat et une autre CA échouent
+pendant la négociation TLS. »
+
+Les réponses théoriques sont dans answers.md.

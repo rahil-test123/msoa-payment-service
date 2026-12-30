@@ -4,6 +4,7 @@ import {
   timingSafeEqual,
   createHash,
 } from "node:crypto";
+import { signJwt } from "../../security/jwt.mjs";
 import {
   serve,
   database,
@@ -81,7 +82,16 @@ serve("auth", async (req, url, b) => {
       "Invalid email or password",
       401,
     );
-    let token = randomBytes(32).toString("hex");
+    let token = signJwt({
+      sub: u.id,
+      email: u.email,
+      role: u.role,
+      scope: "payments:read payments:write orders:read",
+      iss: process.env.JWT_ISSUER || "msoa-auth",
+      aud: process.env.JWT_AUDIENCE || "msoa-api",
+      iat: Math.floor(Date.now() / 1000),
+      exp: Math.floor(Date.now() / 1000) + Number(process.env.JWT_TTL_SECONDS || 3600),
+    });
     put(db, {
       id: hash(token),
       type: "session",

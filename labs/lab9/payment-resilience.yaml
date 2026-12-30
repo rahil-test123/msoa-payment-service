@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments
+  namespace: lab7-payments
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: payments
+  template:
+    metadata:
+      labels:
+        app: payments
+    spec:
+      containers:
+        - name: payments
+          image: rahil0212/msoa-payments:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8085
+          env:
+            - name: HOST
+              value: "0.0.0.0"
+            - name: PORT
+              value: "8085"
+            - name: JWT_STRICT
+              value: "1"
+            - name: JWT_ISSUER
+              value: "msoa-auth"
+            - name: JWT_AUDIENCE
+              value: "msoa-api"
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: payments-lab9
+                  key: jwt-secret
+          resources:
+            requests:
+              cpu: 200m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi

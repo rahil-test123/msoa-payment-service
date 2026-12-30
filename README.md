@@ -13,6 +13,7 @@ Dépôt individuel du microservice **Payments** : paiement et remboursement simu
 | [LAB6](docs/LAB6_Rapport_Payments.md) | Service courant à la racine, Dockerfile, Compose, persistance, tests et réponses aux questions 1 à 13. |
 | [LAB7](labs/lab7/) | Payments sur Kubernetes, trois répliques, équilibrage NGINX, tests REST et [preuves de reprise après panne](labs/lab7/evidence/). |
 | [LAB8](labs/lab8/) | PostgreSQL, migration SQLite, Saga, Kafka, CQRS et [preuves](labs/lab8/preuves/). |
+| [LAB9](labs/lab9/) | HPA, JWT local, OAuth Accounting, mTLS et [preuves](labs/lab9/preuves/). |
 
 Les versions des LAB2 à LAB5 sont des extractions des sources fournies. Les consignes originales des LAB2 à LAB5 n'étaient pas jointes : les explications décrivent le code récupéré. Le LAB6 est réalisé à partir du sujet joint. Les fichiers communs restent attribués au groupe ; les autres services dans [integration/](integration/README.md) servent aux essais d'intégration.
 

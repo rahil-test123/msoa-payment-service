@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-30T21:54:09.927Z",
+  "validClient": {
+    "status": 200,
+    "body": "{\"success\":true,\"client\":\"orders\",\"operation\":\"refund\"}"
+  },
+  "missingClient": {
+    "error": "ERR_SSL_TLSV13_ALERT_CERTIFICATE_REQUIRED"
+  },
+  "untrustedClient": {
+    "error": "ECONNRESET"
+  },
+  "status": "PASS"
+}

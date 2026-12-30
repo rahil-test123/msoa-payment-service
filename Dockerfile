@@ -12,6 +12,7 @@ COPY --chown=node:node backend/services/payments/ ./backend/services/payments/
 COPY --chown=node:node backend/shared/ ./backend/shared/
 COPY --chown=node:node backend/communication/ ./backend/communication/
 COPY --chown=node:node backend/infrastructure/registration.mjs ./backend/infrastructure/registration.mjs
+COPY --chown=node:node backend/security/ ./backend/security/
 
 USER node
 EXPOSE 8085

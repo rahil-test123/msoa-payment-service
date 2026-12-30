@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import { writeFileSync, mkdirSync } from "node:fs";
+const base = process.env.PAYMENTS_URL || "http://127.0.0.1:8085";
+const request = (path, options = {}) => fetch(base + path, { headers: { "content-type": "application/json", connection: "close" }, ...options });
+const denied = await request("/api/partner/payments");
+assert.equal(denied.status, 401);
+const tokenResponse = await request("/oauth/token", { method: "POST", body: JSON.stringify({ grant_type: "client_credentials", client_id: process.env.ACCOUNTING_CLIENT_ID || "accounting-demo", client_secret: process.env.ACCOUNTING_CLIENT_SECRET || "accounting-demo-secret-change-me", scope: "payments:read" }) });
+assert.equal(tokenResponse.status, 200);
+const token = await tokenResponse.json();
+const allowed = await request("/api/partner/payments", { headers: { authorization: "Bearer " + token.access_token, connection: "close" } });
+assert.equal(allowed.status, 200);
+const wrongScope = await request("/oauth/token", { method: "POST", body: JSON.stringify({ grant_type: "client_credentials", client_id: "accounting-demo", client_secret: "accounting-demo-secret-change-me", scope: "payments:write" }) });
+assert.equal(wrongScope.status, 400);
+const evidence = { generatedAt: new Date().toISOString(), unauthenticated: denied.status, authorized: allowed.status, wrongScope: wrongScope.status, rows: (await allowed.json()).length, status: "PASS" };
+mkdirSync(new URL("./preuves/", import.meta.url), { recursive: true });
+writeFileSync(new URL("./preuves/oauth.json", import.meta.url), JSON.stringify(evidence, null, 2) + "\n");
+console.log(JSON.stringify(evidence, null, 2));

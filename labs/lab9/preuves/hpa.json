@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-12-30T21:57:28.230Z",
+  "requestCpuMillicores": 200,
+  "targetPercent": 70,
+  "regular": {
+    "usageMillicores": 40,
+    "utilizationPercent": 20,
+    "replicasFromThree": 1
+  },
+  "flashSale": {
+    "usageMillicores": 180,
+    "utilizationPercent": 90,
+    "replicasFromThree": 4
+  },
+  "status": "PASS"
+}

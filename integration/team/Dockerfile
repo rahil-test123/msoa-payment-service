@@ -6,6 +6,7 @@ RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force \
     && mkdir -p /app/data && chown node:node /app/data
 COPY --chown=node:node backend/shared/ ./backend/shared/
 COPY --chown=node:node backend/infrastructure/registration.mjs ./backend/infrastructure/registration.mjs
+COPY --chown=node:node backend/security/ ./backend/security/
 COPY --chown=node:node backend/communication/ ./backend/communication/
 COPY --chown=node:node backend/seed/ ./backend/seed/
 COPY --chown=node:node contracts/ ./contracts/

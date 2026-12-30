@@ -10,6 +10,8 @@ export const byOrder = async (orderId, c = db) =>
   (await c.query('SELECT '+fields+' FROM payments WHERE order_id=$1',[orderId])).rows[0];
 export const byUser = async userId =>
   (await db.query('SELECT '+fields+' FROM payments WHERE user_id=$1 ORDER BY created_at,id',[userId])).rows;
+export const allPayments = async () =>
+  (await db.query('SELECT '+fields+' FROM payments ORDER BY created_at,id')).rows;
 
 const queue = (c, transport, payload) =>
   c.query('INSERT INTO outbox(transport,payload) VALUES ($1,$2)',[transport,payload]);

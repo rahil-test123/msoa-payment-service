@@ -4,6 +4,7 @@ import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { randomUUID } from "node:crypto";
 import { registerService } from "../infrastructure/registration.mjs";
+import { verifyJwt } from "../security/jwt.mjs";
 export const names = [
   "auth",
   "catalog",
@@ -99,6 +100,14 @@ export async function actor(req) {
   if (internal(req)) return { id: "system", role: "SYSTEM" };
   const token = req.headers.authorization;
   assert(token?.startsWith("Bearer "), "Authentication required", 401);
+  if (process.env.JWT_SECRET) {
+    try {
+      const claims = verifyJwt(token.slice(7));
+      return { id: claims.sub, userId: claims.sub, role: claims.role, scope: claims.scope || "", email: claims.email };
+    } catch {
+      if (process.env.JWT_STRICT === "1") fail(401, "Invalid or expired JWT");
+    }
+  }
   let res;
   try {
     res = await fetch(

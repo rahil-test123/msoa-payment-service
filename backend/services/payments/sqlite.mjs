@@ -19,6 +19,7 @@ export function start() {
   dispatch(db, "kafka", publishEvent);
 }
 export const byUser = userId => all(db).filter(x => x.userId === userId);
+export const allPayments = () => all(db).filter(x => x.orderId);
 export const byOrder = orderId => all(db).find(x => x.orderId === orderId);
 export function change(orderId, action, b) {
   let existing = all(db).find((x) => x.orderId === orderId);
